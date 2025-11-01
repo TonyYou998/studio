@@ -8,15 +8,16 @@ import {
   SidebarMenuItem
 } from "@/components/ui/sidebar"
 import { Logo } from "@/components/logo"
-import { History, Home, Shield } from "lucide-react"
+import { History, Home, Shield, UserCog } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useAuth } from "@/context/auth-context"
 
 const menuItems = [
-    { href: "/dashboard", label: "Dashboard", icon: Home, admin: false },
-    { href: "/dashboard/history", label: "History", icon: History, admin: false },
-    { href: "/admin", label: "Admin", icon: Shield, admin: true },
+    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin', 'teller'] },
+    { href: "/dashboard/history", label: "History", icon: History, roles: ['user', 'admin', 'teller'] },
+    { href: "/teller", label: "Teller", icon: UserCog, roles: ['teller'] },
+    { href: "/admin", label: "Admin", icon: Shield, roles: ['admin'] },
 ]
 
 export function AppSidebar() {
@@ -34,7 +35,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarMenu>
         {menuItems.map((item) => (
-            (!item.admin || (item.admin && user.role === 'admin')) && (
+            (item.roles.includes(user.role)) && (
                 <SidebarMenuItem key={item.href}>
                     <Link href={item.href} legacyBehavior passHref>
                         <SidebarMenuButton
