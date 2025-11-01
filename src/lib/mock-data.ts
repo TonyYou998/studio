@@ -6,7 +6,7 @@ export const user: User = {
     lastName: 'Doe',
     email: 'john.doe@example.com',
     avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
-    role: 'admin',
+    role: 'user',
 };
 
 export const accounts: Account[] = [
