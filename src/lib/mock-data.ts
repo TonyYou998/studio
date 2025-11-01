@@ -45,6 +45,7 @@ export const accounts: Account[] = [
     balance: 4850.75,
     currency: 'USD',
     type: 'Checking',
+    status: 'ACTIVE',
   },
   {
     id: 'acc_2',
@@ -53,6 +54,7 @@ export const accounts: Account[] = [
     balance: 15300.0,
     currency: 'USD',
     type: 'Savings',
+    status: 'ACTIVE',
   },
   {
     id: 'acc_3',
@@ -61,6 +63,7 @@ export const accounts: Account[] = [
     balance: 2100.25,
     currency: 'USD',
     type: 'Savings',
+    status: 'FROZEN',
   },
 ];
 
@@ -72,6 +75,7 @@ export const transactions: Transaction[] = [
     amount: 3000.0,
     type: 'DEPOSIT',
     accountId: 'acc_1',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_2',
@@ -80,6 +84,7 @@ export const transactions: Transaction[] = [
     amount: -125.5,
     type: 'WITHDRAWAL',
     accountId: 'acc_1',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_3',
@@ -88,6 +93,7 @@ export const transactions: Transaction[] = [
     amount: -500.0,
     type: 'TRANSFER_OUT',
     accountId: 'acc_1',
+    status: 'PENDING',
   },
   {
     id: 'txn_4',
@@ -96,6 +102,7 @@ export const transactions: Transaction[] = [
     amount: 500.0,
     type: 'TRANSFER_IN',
     accountId: 'acc_2',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_5',
@@ -104,6 +111,7 @@ export const transactions: Transaction[] = [
     amount: -85.0,
     type: 'WITHDRAWAL',
     accountId: 'acc_1',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_6',
@@ -112,6 +120,7 @@ export const transactions: Transaction[] = [
     amount: -100.0,
     type: 'WITHDRAWAL',
     accountId: 'acc_1',
+    status: 'FAILED',
   },
   {
     id: 'txn_7',
@@ -120,6 +129,7 @@ export const transactions: Transaction[] = [
     amount: 15000.0,
     type: 'DEPOSIT',
     accountId: 'acc_2',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_8',
@@ -128,6 +138,7 @@ export const transactions: Transaction[] = [
     amount: -250.25,
     type: 'WITHDRAWAL',
     accountId: 'acc_3',
+    status: 'COMPLETED',
   },
   {
     id: 'txn_9',
@@ -136,5 +147,24 @@ export const transactions: Transaction[] = [
     amount: 2350.50,
     type: 'DEPOSIT',
     accountId: 'acc_3',
+    status: 'COMPLETED',
   },
+  {
+    id: 'txn_10',
+    date: '2024-07-04T11:45:00Z',
+    description: 'Coffee Shop',
+    amount: -5.75,
+    type: 'WITHDRAWAL',
+    accountId: 'acc_1',
+    status: 'COMPLETED',
+  },
+  {
+    id: 'txn_11',
+    date: '2024-07-03T11:45:00Z',
+    description: 'Book Store',
+    amount: -25.75,
+    type: 'WITHDRAWAL',
+    accountId: 'acc_1',
+    status: 'COMPLETED',
+  }
 ];

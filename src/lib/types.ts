@@ -5,6 +5,7 @@ export type Account = {
   balance: number;
   currency: 'USD';
   type: 'Checking' | 'Savings';
+  status: 'ACTIVE' | 'FROZEN';
 };
 
 export type Transaction = {
@@ -14,6 +15,7 @@ export type Transaction = {
   amount: number;
   type: 'DEPOSIT' | 'WITHDRAWAL' | 'TRANSFER_IN' | 'TRANSFER_OUT';
   accountId: string;
+  status: 'COMPLETED' | 'PENDING' | 'FAILED';
 };
 
 export type User = {

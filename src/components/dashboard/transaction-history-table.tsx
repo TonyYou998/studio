@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import type { Transaction } from "@/lib/types"
-import { ArrowDownLeft, ArrowUpRight, Banknote, Landmark } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
   Select,
@@ -35,6 +35,12 @@ const transactionText = {
   WITHDRAWAL: 'Withdrawal',
   TRANSFER_IN: 'Transfer In',
   TRANSFER_OUT: 'Transfer Out',
+}
+
+const statusColors = {
+    COMPLETED: 'text-green-500',
+    PENDING: 'text-yellow-500',
+    FAILED: 'text-red-500',
 }
 
 
@@ -65,6 +71,7 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
               <TableHead className="w-[150px]">Date</TableHead>
               <TableHead>Description</TableHead>
               <TableHead>Type</TableHead>
+              <TableHead>Status</TableHead>
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
@@ -84,6 +91,11 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
                           <span>{transactionText[transaction.type]}</span>
                       </Badge>
                     </TableCell>
+                    <TableCell>
+                        <span className={cn('font-semibold', statusColors[transaction.status])}>
+                            {transaction.status}
+                        </span>
+                    </TableCell>
                     <TableCell className={cn("text-right font-mono", isDebit ? "text-red-600" : "text-green-600")}>
                       {isDebit ? "-" : "+"}
                       {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(transaction.amount))}
@@ -93,7 +105,7 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
               })
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center">
+                <TableCell colSpan={5} className="h-24 text-center">
                   No results.
                 </TableCell>
               </TableRow>
