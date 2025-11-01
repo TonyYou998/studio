@@ -14,7 +14,7 @@ import { usePathname } from "next/navigation"
 import { useAuth } from "@/context/auth-context"
 
 const menuItems = [
-    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin'] },
+    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user'] },
     { href: "/dashboard/history", label: "History", icon: History, roles: ['user', 'admin', 'teller', 'manager'] },
     { href: "/teller", label: "Teller Dashboard", icon: UserCog, roles: ['teller'] },
     { href: "/manager", label: "Manager Dashboard", icon: Briefcase, roles: ['manager'] },
@@ -31,6 +31,7 @@ export function AppSidebar() {
 
   const isTeller = user.role === 'teller';
   const isManager = user.role === 'manager';
+  const isAdmin = user.role === 'admin';
 
   return (
     <>
@@ -39,13 +40,21 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarMenu>
         {menuItems.map((item) => {
-            if ((isTeller || isManager) && item.href === '/dashboard') {
+            if ((isTeller || isManager || isAdmin) && item.href === '/dashboard') {
                 return null;
             }
 
-            const targetHref = isManager && item.href === '/manager' ? '/manager' : item.href;
-            const finalLabel = isManager && item.href === '/manager' ? 'Dashboard' : item.label;
-            const finalIcon = isManager && item.href === '/manager' ? Home : item.icon;
+            let targetHref = item.href;
+            let finalLabel = item.label;
+            let finalIcon = item.icon;
+
+            if (isManager && item.href === '/manager') {
+                finalLabel = 'Dashboard';
+                finalIcon = Home;
+            } else if (isAdmin && item.href === '/admin') {
+                finalLabel = 'Dashboard';
+                finalIcon = Home;
+            }
             
             return (item.roles.includes(user.role)) && (
                 <SidebarMenuItem key={item.href}>
