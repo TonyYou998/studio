@@ -22,5 +22,5 @@ export type User = {
     lastName: string;
     email: string;
     avatarUrl: string;
-    role: 'user' | 'admin' | 'teller';
+    role: 'user' | 'admin' | 'teller' | 'manager';
 };

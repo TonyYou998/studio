@@ -3,7 +3,7 @@
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { User } from '@/lib/types';
-import { adminUser, regularUser, tellerUser } from '@/lib/mock-data';
+import { adminUser, regularUser, tellerUser, managerUser } from '@/lib/mock-data';
 
 interface AuthContextType {
   user: User | null;
@@ -32,6 +32,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         userToLogin = { ...adminUser, email: 'admin' };
     } else if (lowerCaseEmail === 'teller') {
         userToLogin = { ...tellerUser, email: 'teller' };
+    } else if (lowerCaseEmail === 'manager') {
+        userToLogin = { ...managerUser, email: 'manager' };
     } else {
         userToLogin = { ...regularUser, email: email || regularUser.email };
     }

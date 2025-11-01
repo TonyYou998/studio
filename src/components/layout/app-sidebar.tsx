@@ -8,15 +8,16 @@ import {
   SidebarMenuItem
 } from "@/components/ui/sidebar"
 import { Logo } from "@/components/logo"
-import { History, Home, Shield, UserCog } from "lucide-react"
+import { History, Home, Shield, UserCog, Briefcase } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useAuth } from "@/context/auth-context"
 
 const menuItems = [
-    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin', 'teller'] },
-    { href: "/dashboard/history", label: "History", icon: History, roles: ['user', 'admin', 'teller'] },
+    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin', 'teller', 'manager'] },
+    { href: "/dashboard/history", label: "History", icon: History, roles: ['user', 'admin', 'teller', 'manager'] },
     { href: "/teller", label: "Teller", icon: UserCog, roles: ['teller'] },
+    { href: "/manager", label: "Manager", icon: Briefcase, roles: ['manager'] },
     { href: "/admin", label: "Admin", icon: Shield, roles: ['admin'] },
 ]
 

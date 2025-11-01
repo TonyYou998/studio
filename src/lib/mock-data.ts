@@ -28,6 +28,15 @@ export const tellerUser: User = {
     role: 'teller',
 };
 
+export const managerUser: User = {
+    id: 'user_manager',
+    firstName: 'Manager',
+    lastName: 'User',
+    email: 'manager',
+    avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026706f',
+    role: 'manager',
+};
+
 export const accounts: Account[] = [
   {
     id: 'acc_1',
