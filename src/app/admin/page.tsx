@@ -9,13 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Users, Landmark, Banknote, Timer, FileText, Settings, ShieldCheck, Cpu, Database, AlertTriangle, BarChart3, Star, Building } from "lucide-react"
+import { Users, Landmark, Banknote, Timer, FileText, Settings, ShieldCheck, Cpu, Database, AlertTriangle, BarChart3, Star, Building, MoreHorizontal, UserPlus, FileDown, Download, RotateCcw, Save } from "lucide-react"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { regularUser, managerUser, tellerUser } from "@/lib/mock-data"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 const allUsers = [
     {...regularUser, status: 'ACTIVE', branch: 'Main Branch'},
@@ -54,9 +55,15 @@ export default function AdminPage() {
       <div className="grid lg:grid-cols-3 gap-6">
         {/* User Management */}
         <Card className="lg:col-span-2">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Users /> User Management</CardTitle>
-                <CardDescription>View and manage all users in the system.</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle className="flex items-center gap-2"><Users /> User Management</CardTitle>
+                    <CardDescription>View and manage all users in the system.</CardDescription>
+                </div>
+                <Button>
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    Add User
+                </Button>
             </CardHeader>
             <CardContent>
                 <Table>
@@ -84,7 +91,19 @@ export default function AdminPage() {
                                 </TableCell>
                                 <TableCell>{user.branch}</TableCell>
                                 <TableCell className="text-right">
-                                    <Button variant="ghost" size="sm">Edit</Button>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button variant="ghost" size="icon">
+                                                <MoreHorizontal className="h-4 w-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuItem>Edit User</DropdownMenuItem>
+                                            <DropdownMenuItem>Assign Role</DropdownMenuItem>
+                                            <DropdownMenuItem>Reset Password</DropdownMenuItem>
+                                            <DropdownMenuItem className="text-red-600">Delete User</DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
                                 </TableCell>
                             </TableRow>
                         ))}
@@ -112,7 +131,10 @@ export default function AdminPage() {
                     <Label htmlFor="tx-limit">Transaction Limit (VND)</Label>
                     <Input id="tx-limit" defaultValue="1000000000" />
                 </div>
-                <Button className="w-full">Save Changes</Button>
+                <Button className="w-full">
+                    <Save className="mr-2 h-4 w-4" />
+                    Save Changes
+                </Button>
             </CardContent>
         </Card>
       </div>
@@ -120,9 +142,15 @@ export default function AdminPage() {
     <div className="grid lg:grid-cols-2 gap-6">
         {/* Security & Logs */}
         <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2"><ShieldCheck /> Security & Audit Logs</CardTitle>
-                <CardDescription>Monitor important system activities and security alerts.</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle className="flex items-center gap-2"><ShieldCheck /> Security & Audit Logs</CardTitle>
+                    <CardDescription>Monitor important system activities and security alerts.</CardDescription>
+                </div>
+                <Button variant="outline">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Logs
+                </Button>
             </CardHeader>
             <CardContent>
                  <div className="flex items-center gap-3 p-3 rounded-lg bg-yellow-50 border border-yellow-200 mb-4">
@@ -148,7 +176,7 @@ export default function AdminPage() {
             </CardContent>
         </Card>
 
-        {/* Performance & Reports */}
+        {/* Performance, Reports & Backup */}
         <div className="space-y-6">
             <Card>
                 <CardHeader>
@@ -168,6 +196,16 @@ export default function AdminPage() {
                     <StatCard title="Top Branch" value="Main Branch" icon={Building}/>
                     <StatCard title="Top Customer" value="VIP Customer 1" icon={Star} />
                     <StatCard title="Total Volume" value="120B VND" icon={Banknote}/>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Database /> Backup & Restore</CardTitle>
+                    <CardDescription>Manage system data backups.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex gap-4">
+                    <Button><Save className="mr-2 h-4 w-4" /> Perform Backup</Button>
+                    <Button variant="outline"><RotateCcw className="mr-2 h-4 w-4" /> Restore from Backup</Button>
                 </CardContent>
             </Card>
         </div>
