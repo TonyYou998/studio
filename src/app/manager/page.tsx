@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Users, Landmark, ArrowUp, ArrowDown, Banknote, ShieldCheck, UserCheck, UserX, BarChart, FileText, Send, FileDown, Lock, Unlock } from "lucide-react"
+import { Users, Landmark, ArrowUp, ArrowDown, Banknote, ShieldCheck, UserCheck, UserX, BarChart, FileText, Send, FileDown, Lock, Unlock, CheckCircle } from "lucide-react"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
@@ -236,5 +236,3 @@ export default function ManagerPage() {
     </div>
   )
 }
-
-    
