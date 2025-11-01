@@ -3,12 +3,13 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Users, Landmark, ArrowUp, ArrowDown, Banknote, ShieldCheck, UserCheck, UserX, BarChart, FileText } from "lucide-react"
+import { Users, Landmark, ArrowUp, ArrowDown, Banknote, ShieldCheck, UserCheck, UserX, BarChart, FileText, Send, FileDown, Lock, Unlock } from "lucide-react"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { managerTellers, transactions, managerCustomers, branchActivityLogs } from "@/lib/mock-data"
 import { SummaryChart } from "@/components/manager/summary-chart"
+import { Textarea } from "@/components/ui/textarea"
 
 export default function ManagerPage() {
   const pendingTransactions = transactions.filter(t => t.status === 'PENDING' && t.amount >= 100000000);
@@ -16,11 +17,23 @@ export default function ManagerPage() {
   const dailyTransactions = transactions.filter(t => t.date.startsWith(today));
 
   const totalDeposits = dailyTransactions.filter(t => t.type === 'DEPOSIT' || t.type === 'TRANSFER_IN').reduce((acc, t) => acc + t.amount, 0);
-  const totalWithdrawals = dailyTransactions.filter(t => t.type === 'WITHDRAWAL' || t-ype === 'TRANSFER_OUT').reduce((acc, t) => acc + Math.abs(t.amount), 0);
+  const totalWithdrawals = dailyTransactions.filter(t => t.type === 'WITHDRAWAL' || t.type === 'TRANSFER_OUT').reduce((acc, t) => acc + Math.abs(t.amount), 0);
 
   return (
     <div>
-        <h1 className="text-2xl font-bold font-headline tracking-tight mb-4">Manager Dashboard</h1>
+        <div className="flex justify-between items-center mb-4">
+            <h1 className="text-2xl font-bold font-headline tracking-tight">Manager Dashboard</h1>
+            <div className="flex gap-2">
+                <Button variant="outline">
+                    <FileDown className="mr-2 h-4 w-4" />
+                    Export as PDF
+                </Button>
+                <Button variant="outline">
+                    <FileDown className="mr-2 h-4 w-4" />
+                    Export as Excel
+                </Button>
+            </div>
+        </div>
         
         {/* Branch Overview */}
         <div className="mb-6">
@@ -54,7 +67,7 @@ export default function ManagerPage() {
                             <TableHead>Account</TableHead>
                             <TableHead>Date</TableHead>
                             <TableHead className="text-right">Amount</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
+                            <TableHead className="text-center">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -64,9 +77,15 @@ export default function ManagerPage() {
                                 <TableCell>{t.accountId}</TableCell>
                                 <TableCell>{new Date(t.date).toLocaleDateString()}</TableCell>
                                 <TableCell className="text-right font-mono">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(t.amount)}</TableCell>
-                                <TableCell className="text-right space-x-2">
-                                    <Button variant="outline" size="sm" className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">Approve</Button>
-                                    <Button variant="destructive" size="sm">Reject</Button>
+                                <TableCell className="text-center space-x-2">
+                                    <Button variant="outline" size="sm" className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700">
+                                        <CheckCircle className="mr-2 h-4 w-4" />
+                                        Approve
+                                    </Button>
+                                    <Button variant="destructive" size="sm">
+                                        <UserX className="mr-2 h-4 w-4" />
+                                        Reject
+                                    </Button>
                                 </TableCell>
                             </TableRow>
                         )) : (
@@ -79,11 +98,11 @@ export default function ManagerPage() {
 
         <div className="grid md:grid-cols-3 gap-6 mb-6">
             {/* Teller List */}
-            <Card className="md:col-span-2">
+            <Card className="md:col-span-1">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Users className="h-5 w-5" />
-                        Danh sách teller trong chi nhánh
+                        Danh sách teller
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -91,7 +110,6 @@ export default function ManagerPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Name</TableHead>
-                                <TableHead>Transactions Processed</TableHead>
                                 <TableHead>Performance</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -99,7 +117,6 @@ export default function ManagerPage() {
                             {managerTellers.map(teller => (
                                 <TableRow key={teller.id}>
                                     <TableCell>{teller.name}</TableCell>
-                                    <TableCell>{teller.transactionsProcessed}</TableCell>
                                     <TableCell>
                                         <Badge variant={teller.performance === 'Excellent' ? 'outline' : 'secondary'} className={teller.performance === 'Excellent' ? "border-green-500 text-green-500" : ""}>
                                             {teller.performance}
@@ -113,47 +130,48 @@ export default function ManagerPage() {
             </Card>
 
             {/* VIP/Suspicious Customers */}
-            <Card>
+            <Card className="md:col-span-2">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                        🧍‍♂️ Khách hàng VIP / khả nghi
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div className="space-y-4">
-                        {managerCustomers.map(customer => (
-                             <div key={customer.id} className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-medium">{customer.name}</p>
-                                    <p className="text-sm text-muted-foreground">{customer.email}</p>
-                                </div>
-                                <Badge variant={customer.type === 'VIP' ? 'default' : 'destructive'} className="bg-yellow-500 text-white">
-                                    {customer.type === 'VIP' ? <UserCheck className="mr-1 h-3 w-3"/> : <UserX className="mr-1 h-3 w-3"/>}
-                                    {customer.type}
-                                </Badge>
-                            </div>
-                        ))}
-                    </div>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Customer</TableHead>
+                                <TableHead>Type</TableHead>
+                                <TableHead className="text-center">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {managerCustomers.map(customer => (
+                                <TableRow key={customer.id}>
+                                    <TableCell>
+                                        <div className="font-medium">{customer.name}</div>
+                                        <div className="text-sm text-muted-foreground">{customer.email}</div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant={customer.type === 'VIP' ? 'default' : 'destructive'} className={customer.type === 'VIP' ? 'bg-yellow-500' : ''}>
+                                            {customer.type === 'VIP' ? <UserCheck className="mr-1 h-3 w-3"/> : <UserX className="mr-1 h-3 w-3"/>}
+                                            {customer.type}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell className="text-center space-x-2">
+                                        <Button variant="outline" size="sm"><Lock className="mr-2 h-4 w-4" /> Lock</Button>
+                                        <Button variant="outline" size="sm"><Unlock className="mr-2 h-4 w-4" /> Unlock</Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
         </div>
-
+        
         <div className="grid md:grid-cols-2 gap-6">
-            {/* Summary Report */}
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <BarChart className="h-5 w-5" />
-                        Báo cáo tổng hợp
-                    </CardTitle>
-                    <CardDescription>Biểu đồ giao dịch theo ngày</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <SummaryChart />
-                </CardContent>
-            </Card>
-            
-            {/* Branch Activity Log */}
+             {/* Branch Activity Log */}
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -183,7 +201,40 @@ export default function ManagerPage() {
                     </Table>
                 </CardContent>
             </Card>
+
+            <div className="space-y-6">
+                {/* Summary Report */}
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <BarChart className="h-5 w-5" />
+                            Báo cáo tổng hợp
+                        </CardTitle>
+                        <CardDescription>Biểu đồ giao dịch theo ngày</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <SummaryChart />
+                    </CardContent>
+                </Card>
+
+                {/* Send Announcement */}
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <Send className="h-5 w-5" />
+                            Gửi thông báo nội bộ
+                        </CardTitle>
+                        <CardDescription>Send an announcement to all tellers.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <Textarea placeholder="Type your announcement here..." />
+                        <Button>Send Announcement</Button>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     </div>
   )
 }
+
+    
