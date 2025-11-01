@@ -1,0 +1,17 @@
+export type Account = {
+  id: string;
+  accountNumber: string;
+  accountName: string;
+  balance: number;
+  currency: 'USD';
+  type: 'Checking' | 'Savings';
+};
+
+export type Transaction = {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+  type: 'DEPOSIT' | 'WITHDRAWAL' | 'TRANSFER_IN' | 'TRANSFER_OUT';
+  accountId: string;
+};
