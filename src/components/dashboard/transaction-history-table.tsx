@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import type { Transaction } from "@/lib/types"
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, MoreHorizontal } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
   Select,
@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select"
 import { useState } from "react"
 import { accounts } from "@/lib/mock-data"
+import { Button } from "@/components/ui/button"
 
 
 const transactionIcons = {
@@ -73,6 +74,7 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
               <TableHead>Type</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Amount</TableHead>
+              <TableHead className="w-[50px]"></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -100,12 +102,18 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
                       {isDebit ? "-" : "+"}
                       {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Math.abs(transaction.amount))}
                     </TableCell>
+                    <TableCell>
+                        <Button variant="ghost" size="icon">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">View details</span>
+                        </Button>
+                    </TableCell>
                   </TableRow>
                 );
               })
             ) : (
               <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center">
+                <TableCell colSpan={6} className="h-24 text-center">
                   No results.
                 </TableCell>
               </TableRow>
