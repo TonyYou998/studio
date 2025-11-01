@@ -68,7 +68,7 @@ export function TransactionDialogs({ open, onOpenChange }: TransactionDialogsPro
               <Label htmlFor="deposit-amount" className="text-right">
                 Amount
               </Label>
-              <Input id="deposit-amount" type="number" placeholder="$0.00" className="col-span-3" />
+              <Input id="deposit-amount" type="number" placeholder="0" className="col-span-3" />
             </div>
           </div>
           <DialogFooter>
@@ -104,7 +104,7 @@ export function TransactionDialogs({ open, onOpenChange }: TransactionDialogsPro
               <Label htmlFor="withdraw-amount" className="text-right">
                 Amount
               </Label>
-              <Input id="withdraw-amount" type="number" placeholder="$0.00" className="col-span-3" />
+              <Input id="withdraw-amount" type="number" placeholder="0" className="col-span-3" />
             </div>
           </div>
           <DialogFooter>
@@ -146,7 +146,7 @@ export function TransactionDialogs({ open, onOpenChange }: TransactionDialogsPro
               <Label htmlFor="transfer-amount" className="text-right">
                 Amount
               </Label>
-              <Input id="transfer-amount" type="number" placeholder="$0.00" className="col-span-3" />
+              <Input id="transfer-amount" type="number" placeholder="0" className="col-span-3" />
             </div>
           </div>
           <DialogFooter>

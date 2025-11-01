@@ -3,7 +3,7 @@ export type Account = {
   accountNumber: string;
   accountName: string;
   balance: number;
-  currency: 'USD';
+  currency: 'VND';
   type: 'Checking' | 'Savings';
   status: 'ACTIVE' | 'FROZEN';
 };

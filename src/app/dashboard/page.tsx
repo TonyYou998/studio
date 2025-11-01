@@ -3,15 +3,16 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { accounts, transactions } from "@/lib/mock-data"
+import { accounts, transactions, balanceHistory } from "@/lib/mock-data"
 import { AccountCard } from "@/components/dashboard/account-card"
 import { TransactionHistoryTable } from "@/components/dashboard/transaction-history-table"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { ArrowDownToLine, ArrowRightLeft, ArrowUpFromLine, PlusCircle, User as UserIcon, AlertCircle, Bell, Mail } from "lucide-react"
+import { ArrowDownToLine, ArrowRightLeft, ArrowUpFromLine, PlusCircle, User as UserIcon, AlertCircle, Bell, Mail, LineChart as LineChartIcon } from "lucide-react"
 import { TransactionDialogs } from "@/components/dashboard/actions/transaction-dialogs"
 import { useAuth } from "@/context/auth-context"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { BalanceChart } from "@/components/dashboard/balance-chart"
 
 export default function DashboardPage() {
     const [dialogOpen, setDialogOpen] = useState<'deposit' | 'withdraw' | 'transfer' | null>(null);
@@ -106,6 +107,14 @@ export default function DashboardPage() {
                 </CardContent>
             </Card>
         </div>
+      </div>
+
+       <div>
+        <h2 className="text-xl font-semibold font-headline tracking-tight my-4 flex items-center gap-2">
+            <LineChartIcon className="h-5 w-5" />
+            Financial Overview
+        </h2>
+        <BalanceChart data={balanceHistory} />
       </div>
 
       <div>

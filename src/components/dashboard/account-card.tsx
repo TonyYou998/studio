@@ -26,7 +26,7 @@ export function AccountCard({ account }: AccountCardProps) {
       </CardHeader>
       <CardContent>
         <div className="text-3xl font-bold text-primary">
-            {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(account.balance)}
+            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(account.balance)}
         </div>
         <p className="text-xs text-muted-foreground">Available Balance</p>
       </CardContent>

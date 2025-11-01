@@ -98,7 +98,7 @@ export function TransactionHistoryTable({ transactions }: { transactions: Transa
                     </TableCell>
                     <TableCell className={cn("text-right font-mono", isDebit ? "text-red-600" : "text-green-600")}>
                       {isDebit ? "-" : "+"}
-                      {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.abs(transaction.amount))}
+                      {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Math.abs(transaction.amount))}
                     </TableCell>
                   </TableRow>
                 );
