@@ -14,9 +14,9 @@ import { usePathname } from "next/navigation"
 import { useAuth } from "@/context/auth-context"
 
 const menuItems = [
-    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin', 'teller', 'manager'] },
+    { href: "/dashboard", label: "Dashboard", icon: Home, roles: ['user', 'admin', 'manager'] },
     { href: "/dashboard/history", label: "History", icon: History, roles: ['user', 'admin', 'teller', 'manager'] },
-    { href: "/teller", label: "Teller", icon: UserCog, roles: ['teller'] },
+    { href: "/teller", label: "Teller Dashboard", icon: UserCog, roles: ['teller'] },
     { href: "/manager", label: "Manager", icon: Briefcase, roles: ['manager'] },
     { href: "/admin", label: "Admin", icon: Shield, roles: ['admin'] },
 ]
@@ -29,14 +29,19 @@ export function AppSidebar() {
     return null; // Or a loading state
   }
 
+  const isTeller = user.role === 'teller';
+
   return (
     <>
       <SidebarHeader>
         <Logo />
       </SidebarHeader>
       <SidebarMenu>
-        {menuItems.map((item) => (
-            (item.roles.includes(user.role)) && (
+        {menuItems.map((item) => {
+            if (isTeller && item.href === '/dashboard') {
+                return null;
+            }
+            return (item.roles.includes(user.role)) && (
                 <SidebarMenuItem key={item.href}>
                     <Link href={item.href} legacyBehavior passHref>
                         <SidebarMenuButton
@@ -49,7 +54,7 @@ export function AppSidebar() {
                     </Link>
                 </SidebarMenuItem>
             )
-        ))}
+        })}
       </SidebarMenu>
     </>
   )
