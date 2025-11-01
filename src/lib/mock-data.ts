@@ -169,14 +169,16 @@ export const transactions: Transaction[] = [
   }
 ];
 
-export const balanceHistory: { date: string; balance: number }[] = Array.from({ length: 30 }, (_, i) => {
-  const date = new Date();
-  date.setDate(date.getDate() - (29 - i));
-  const baseBalance = 400000000;
-  const randomFluctuation = (Math.random() - 0.5) * 50000000;
-  const upwardTrend = i * 2000000;
-  return {
-    date: date.toISOString().split('T')[0],
-    balance: baseBalance + randomFluctuation + upwardTrend,
-  };
-});
+export const balanceHistory = [
+    { date: '2024-06-25', balance: 25000 },
+    { date: '2024-06-28', balance: 26000 },
+    { date: '2024-07-01', balance: 25500 },
+    { date: '2024-07-04', balance: 27000 },
+    { date: '2024-07-07', balance: 26500 },
+    { date: '2024-07-10', balance: 28000 },
+    { date: '2024-07-13', balance: 20000 },
+    { date: '2024-07-16', balance: 19800 },
+    { date: '2024-07-19', balance: 21000 },
+    { date: '2024-07-22', balance: 20500 },
+    { date: '2024-07-25', balance: 22250 },
+];
