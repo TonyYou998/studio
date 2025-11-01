@@ -166,6 +166,15 @@ export const transactions: Transaction[] = [
     type: 'WITHDRAWAL',
     accountId: 'acc_1',
     status: 'COMPLETED',
+  },
+  {
+    id: 'txn_12',
+    date: '2024-07-23T10:00:00Z',
+    description: 'Real Estate Investment',
+    amount: 150000000,
+    type: 'TRANSFER_OUT',
+    accountId: 'acc_2',
+    status: 'PENDING',
   }
 ];
 
@@ -181,4 +190,32 @@ export const balanceHistory = [
     { date: '2024-07-19', balance: 21000 },
     { date: '2024-07-22', balance: 20500 },
     { date: '2024-07-25', balance: 22250 },
+];
+
+
+export const managerTellers = [
+    { id: 'teller_1', name: 'Alice', transactionsProcessed: 125, performance: 'Excellent' },
+    { id: 'teller_2', name: 'Bob', transactionsProcessed: 98, performance: 'Good' },
+    { id: 'teller_3', name: 'Charlie', transactionsProcessed: 150, performance: 'Excellent' }
+];
+
+export const managerCustomers = [
+    { id: 'vip_1', name: 'VIP Customer 1', email: 'vip1@example.com', type: 'VIP' },
+    { id: 'susp_1', name: 'Suspicious Customer 1', email: 'susp1@example.com', type: 'Suspicious' }
+];
+
+export const transactionSummaryData = [
+    { date: 'Mon', transactions: 15 },
+    { date: 'Tue', transactions: 22 },
+    { date: 'Wed', transactions: 18 },
+    { date: 'Thu', transactions: 25 },
+    { date: 'Fri', transactions: 30 },
+    { date: 'Sat', transactions: 12 },
+    { date: 'Sun', transactions: 8 },
+];
+
+export const branchActivityLogs = [
+    { id: 'log_1', date: '2024-07-23T10:02:00Z', user: 'Manager User', action: 'Approved transaction txn_12' },
+    { id: 'log_2', date: '2024-07-23T09:30:00Z', user: 'Teller User', action: 'Created new customer account' },
+    { id: 'log_3', date: '2024-07-22T15:00:00Z', user: 'Admin User', action: 'Updated system configuration' }
 ];
