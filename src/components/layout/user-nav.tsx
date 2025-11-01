@@ -1,3 +1,5 @@
+
+'use client'
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -11,9 +13,22 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { LogOut, Settings, User } from "lucide-react"
 import Link from "next/link"
-import { user } from "@/lib/mock-data"
+import { useAuth } from "@/context/auth-context"
+import { useRouter } from "next/navigation"
 
 export function UserNav() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  if (!user) {
+    return null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    router.push('/');
+  }
+
   const fallback = user.firstName.charAt(0) + user.lastName.charAt(0);
   return (
     <DropdownMenu>
@@ -46,12 +61,10 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <Link href="/">
-          <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout}>
             <LogOut className="mr-2 h-4 w-4" />
             <span>Log out</span>
-          </DropdownMenuItem>
-        </Link>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

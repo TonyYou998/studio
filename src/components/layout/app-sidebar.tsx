@@ -1,4 +1,5 @@
 
+
 'use client'
 import {
   SidebarHeader,
@@ -10,7 +11,7 @@ import { Logo } from "@/components/logo"
 import { History, Home, Shield } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { user } from "@/lib/mock-data"
+import { useAuth } from "@/context/auth-context"
 
 const menuItems = [
     { href: "/dashboard", label: "Dashboard", icon: Home, admin: false },
@@ -20,6 +21,11 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname()
+  const { user } = useAuth();
+
+  if (!user) {
+    return null; // Or a loading state
+  }
 
   return (
     <>

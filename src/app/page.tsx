@@ -1,3 +1,5 @@
+
+'use client'
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -5,9 +7,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from "@/components/logo";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/auth-context";
+import { useState } from "react";
 
 export default function LoginPage() {
   const loginImage = PlaceHolderImages.find(p => p.id === 'login-background');
+  const router = useRouter();
+  const { login } = useAuth();
+  const [email, setEmail] = useState('');
+
+  const handleLogin = () => {
+    login(email);
+    router.push('/dashboard');
+  }
 
   return (
     <div className="w-full lg:grid lg:min-h-[100vh] lg:grid-cols-2 xl:min-h-[100vh]">
@@ -28,6 +41,8 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="grid gap-2">
@@ -42,8 +57,8 @@ export default function LoginPage() {
               </div>
               <Input id="password" type="password" required />
             </div>
-            <Button type="submit" className="w-full" asChild>
-              <Link href="/dashboard">Login</Link>
+            <Button type="submit" className="w-full" onClick={handleLogin}>
+              Login
             </Button>
             <Button variant="outline" className="w-full">
               Login with Google

@@ -1,17 +1,20 @@
+
 'use client'
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { accounts, transactions, user } from "@/lib/mock-data"
+import { accounts, transactions } from "@/lib/mock-data"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { AccountCard } from "@/components/dashboard/account-card"
 import { TransactionHistoryTable } from "@/components/dashboard/transaction-history-table"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { ArrowDownToLine, ArrowRightLeft, ArrowUpFromLine, DollarSign, PlusCircle } from "lucide-react"
 import { TransactionDialogs } from "@/components/dashboard/actions/transaction-dialogs"
+import { useAuth } from "@/context/auth-context"
 
 export default function DashboardPage() {
     const [dialogOpen, setDialogOpen] = useState<'deposit' | 'withdraw' | 'transfer' | null>(null);
+    const { user } = useAuth();
 
     const totalBalance = accounts.reduce((sum, acc) => sum + acc.balance, 0);
     const totalIncome = transactions
@@ -20,6 +23,10 @@ export default function DashboardPage() {
     const totalExpenses = transactions
         .filter(t => t.type === 'WITHDRAWAL' || t.type === 'TRANSFER_OUT')
         .reduce((sum, t) => sum + t.amount, 0);
+    
+    if (!user) {
+        return <div>Loading...</div>
+    }
 
   return (
     <>

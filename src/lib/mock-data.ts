@@ -1,12 +1,22 @@
+
 import type { Account, Transaction, User } from './types';
 
-export const user: User = {
+export const adminUser: User = {
+    id: 'user_admin',
+    firstName: 'Admin',
+    lastName: 'User',
+    email: 'admin',
+    avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+    role: 'admin',
+};
+
+export const regularUser: User = {
     id: 'user_1',
     firstName: 'John',
     lastName: 'Doe',
     email: 'john.doe@example.com',
-    avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
-    role: 'admin',
+    avatarUrl: 'https://i.pravatar.cc/150?u=a04258114e29026702d',
+    role: 'user',
 };
 
 export const accounts: Account[] = [
