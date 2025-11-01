@@ -1,4 +1,13 @@
-import type { Account, Transaction } from './types';
+import type { Account, Transaction, User } from './types';
+
+export const user: User = {
+    id: 'user_1',
+    firstName: 'John',
+    lastName: 'Doe',
+    email: 'john.doe@example.com',
+    avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+    role: 'admin',
+};
 
 export const accounts: Account[] = [
   {

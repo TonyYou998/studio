@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { accounts, transactions } from "@/lib/mock-data"
+import { accounts, transactions, user } from "@/lib/mock-data"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { AccountCard } from "@/components/dashboard/account-card"
 import { TransactionHistoryTable } from "@/components/dashboard/transaction-history-table"
@@ -25,7 +25,7 @@ export default function DashboardPage() {
     <>
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-            <h1 className="text-2xl font-bold font-headline tracking-tight">Welcome Back, John!</h1>
+            <h1 className="text-2xl font-bold font-headline tracking-tight">Welcome Back, {user.firstName}!</h1>
             <p className="text-muted-foreground">Here's a summary of your financial activity.</p>
         </div>
         <div className="flex gap-2">

@@ -15,3 +15,12 @@ export type Transaction = {
   type: 'DEPOSIT' | 'WITHDRAWAL' | 'TRANSFER_IN' | 'TRANSFER_OUT';
   accountId: string;
 };
+
+export type User = {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    avatarUrl: string;
+    role: 'user' | 'admin';
+};
